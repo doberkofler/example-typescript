@@ -1,0 +1,73 @@
+import {defineConfig} from 'oxlint';
+
+export default defineConfig({
+	plugins: ['eslint', 'typescript', 'unicorn', 'import', 'oxc'],
+	categories: {
+		correctness: 'error',
+		suspicious: 'error',
+		perf: 'error',
+	},
+	options: {
+		typeAware: true,
+		reportUnusedDisableDirectives: 'error',
+	},
+	env: {
+		builtin: true,
+		node: true,
+		es2026: true,
+	},
+	rules: {
+		'eslint/array-callback-return': 'error',
+		'eslint/curly': ['error', 'all'],
+		'eslint/eqeqeq': 'error',
+		'eslint/no-array-constructor': 'error',
+		'eslint/no-eval': 'error',
+		'eslint/no-extend-native': 'error',
+		'eslint/no-implicit-coercion': ['error', {boolean: true, number: true, string: true, allow: ['!!']}],
+		'eslint/no-implied-eval': 'error',
+		'eslint/no-new-func': 'error',
+		'eslint/no-template-curly-in-string': 'error',
+		'eslint/no-throw-literal': 'off',
+		'eslint/no-unused-vars': 'off',
+		'eslint/no-var': 'error',
+		'eslint/prefer-const': 'error',
+		'eslint/require-await': 'off',
+		'import/consistent-type-specifier-style': ['error', 'prefer-inline'],
+		'import/no-default-export': 'error',
+		'import/no-duplicates': 'error',
+		'import/no-named-default': 'error',
+		'node/no-process-env': 'error',
+		'typescript/ban-ts-comment': [
+			'error',
+			{
+				'ts-expect-error': 'allow-with-description',
+				'ts-ignore': true,
+				minimumDescriptionLength: 10,
+			},
+		],
+		'typescript/consistent-type-definitions': ['error', 'type'],
+		'typescript/consistent-type-imports': ['error', {prefer: 'type-imports', fixStyle: 'inline-type-imports'}],
+		'typescript/no-duplicate-type-constituents': 'error',
+		'typescript/no-explicit-any': 'error',
+		'typescript/no-implied-eval': 'error',
+		'typescript/no-unsafe-argument': 'error',
+		'typescript/no-unsafe-assignment': 'error',
+		'typescript/no-unsafe-call': 'error',
+		'typescript/no-unsafe-member-access': 'error',
+		'typescript/no-unsafe-return': 'error',
+		'typescript/no-unused-vars': ['error', {caughtErrors: 'none', argsIgnorePattern: '^_'}],
+		'typescript/only-throw-error': 'error',
+		'typescript/require-await': 'error',
+		'typescript/return-await': ['error', 'error-handling-correctness-only'],
+		'unicorn/no-null': 'off',
+		'unicorn/prefer-number-coercion': 'off',
+	},
+	overrides: [
+		{
+			files: ['*.config.ts'],
+			rules: {
+				'import/no-default-export': 'off',
+			},
+		},
+	],
+});
